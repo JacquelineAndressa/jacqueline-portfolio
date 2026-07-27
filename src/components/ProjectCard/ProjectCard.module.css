@@ -1,0 +1,162 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.imageWrapper {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.title {
+  font-size: 1.3rem;
+}
+
+.tagline {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0;
+}
+
+.techTag {
+  padding: 0.3rem 0.7rem;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-accent-hover);
+}
+
+.link::after {
+  content: "→";
+  transition: transform var(--transition);
+}
+
+.link:hover::after {
+  transform: translateX(3px);
+}
+
+.featured .title {
+  font-size: 1.6rem;
+}
+
+/* Below 768px (tablets/phones): everything stacks in source order —
+   header, then image, then text. Same content, single column. */
+@media (min-width: 768px) {
+  .featured .body {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    column-gap: var(--space-lg);
+    row-gap: var(--space-sm);
+  }
+
+  .featured .header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .featured .imageWrapper {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .featured .content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .featured.reverse .body {
+    grid-template-columns: 1fr 45%;
+  }
+
+  .featured.reverse .header {
+    grid-column: 1;
+  }
+
+  .featured.reverse .imageWrapper {
+    grid-column: 2;
+  }
+
+  .featured.reverse .content {
+    grid-column: 1;
+  }
+}
